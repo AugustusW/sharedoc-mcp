@@ -46,8 +46,9 @@ describe('docs consistency', () => {
       const stated = [...read(name).matchAll(COUNT_RES[name])].map((m) => Number(m[1]))
       expect(stated.length, `${name} states no test count`).toBeGreaterThan(0)
       // `vitest list` collects without executing, so this cannot recurse; it
-      // prints one "file > suite > test" line per test.
-      const listed = execFileSync('npx', ['vitest', 'list'], { cwd: root, encoding: 'utf8' })
+      // prints one "file > suite > test" line per test. Static parsing (the
+      // default since vitest 5) would count an it.each once, not per case.
+      const listed = execFileSync('npx', ['vitest', 'list', '--no-static-parse'], { cwd: root, encoding: 'utf8' })
         .split('\n')
         .filter((line) => line.includes(' > ')).length
       const wrong = [...new Set(stated.filter((n) => n !== listed))]

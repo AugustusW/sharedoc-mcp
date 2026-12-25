@@ -1,6 +1,6 @@
 {
   "name": "sharedoc-mcp",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "mcpName": "io.github.AugustusW/sharedoc-mcp",
   "description": "Share agent-generated Markdown as links — GitHub gists today, your own server tomorrow. An MCP server.",
   "license": "MIT",
@@ -40,7 +40,7 @@
     "@types/node": "^22.10.0",
     "@types/sanitize-html": "^2.16.1",
     "typescript": "^5.6.0",
-    "vitest": "^3.0.0"
+    "vitest": "^5.1.2"
   },
   "overrides": {
     "@hono/node-server": "^2.0.5"
