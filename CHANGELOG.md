@@ -3,6 +3,20 @@
 All notable changes to this project are documented here. Every release bumps `version` in
 `package.json` and adds an entry below.
 
+## [2.2.1] - 2026-12-25
+
+### Security
+- **Locked dependencies updated** to versions without known advisories (`npm audit` reported 13 on
+  the runtime dependencies, 2 of them critical: `cross-spawn`, `proxy-addr`). This matters if you
+  run from source with `npm ci` or build the Docker image: rebuild it. An `npx` / `npm install` of
+  2.2.0 made now already resolves to the fixed versions; one made earlier may not, so reinstall.
+- No source changes. With the newer libraries, `reset_shared_doc_password` advertises `new_password`
+  as `type: ["string", "null"]` instead of `anyOf`, and validation errors are one line of text
+  instead of a JSON array. What is accepted or rejected is the same.
+
+### Changed
+- Tests run on vitest 5.
+
 ## [2.2.0] - 2026-08-11
 
 ### Added
